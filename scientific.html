@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Calculator</title>
+        <link rel="stylesheet" href="scientific.css">
+    </head>
+    <body>
+
+         <div class="container">
+            <div class="calculator">
+                <form> 
+                    <div class="display">
+                         <input type="text" name="display" style=" background: rgb(70, 62, 62);">
+                    </div>
+                    <div class="scientific"> 
+                        <div>
+                            <input type="button" value="(" class="sci">
+                            <input type="button" value=")" class="sci"> 
+                            <input type="button" value="mc" class="sci">
+                            <input type="button" value="m+" class="sci">
+                            <input type="button" value="m-" class="sci">
+                            <input type="button" value="mr" class="sci">
+                        </div>
+                        <div>
+                            <input type="button" value="2nd" class="sci">
+                            <input type="button" value="x²" class="sci">
+                            <input type="button" value="x³" class="sci">
+                            <input type="button" value="xʸ" class="sci">
+                            <input type="button" value="eˣ" class="sci"> 
+                            <input type="button" value="10ˣ" class="sci">
+                        </div>
+                        <div>
+                            <input type="button" value="1/x" class="sci">
+                            <input type="button" value="²√x" class="sci">
+                            <input type="button" value="∛x" class="sci">
+                            <input type="button" value="y√x" class="sci">
+                            <input type="button" value="ln" class="sci">
+                            <input type="button" value="log10" class="sci">
+                        </div>
+                        <div>
+                            <input type="button" value="x!"  class="sci">
+                            <input type="button" value="sin" class="sci">
+                            <input type="button" value="cos" class="sci">
+                            <input type="button" value="tan" class="sci">
+                            <input type="button" value="e"   class="sci">
+                            <input type="button" value="EE"  class="sci">
+                        </div>
+                        <div>
+                            <input type="button" value="Rand" class="sci">
+                            <input type="button" value="sinh" class="sci">
+                            <input type="button" value="cosh" class="sci">
+                            <input type="button" value="tanh" class="sci">
+                            <input type="button" value="π" class="sci">
+                            <input type="button" value="Rad" class="sci">
+                        </div>
+                        <div class="basic">
+                     <div>
+                         <input type="button" value="AC" onclick="display.value = '' " style="color: rgb(214, 127, 46);">
+                         <input type="button" value="⌫" onclick="display.value = display.value.toString().slice(0,-1)" style="color: rgb(214, 127, 46);">
+                         <input type="button" value="."  onclick="display.value += '.' " style="color: rgb(214, 127, 46);">
+                         <input type="button" value="/"  onclick="display.value += '/' " style="color: rgb(214, 127, 46);">
+                    </div>
+                     <div>
+                         <input type="button" value="7" onclick="display.value += '7' ">
+                         <input type="button" value="8" onclick="display.value += '8' ">
+                         <input type="button" value="9" onclick="display.value += '9' ">
+                         <input type="button" value="x" onclick="display.value += '*' " style="color: rgb(236, 121, 13);" >
+                    </div>
+                    <div>
+                         <input type="button" value="4" onclick="display.value += '4' ">
+                         <input type="button" value="5" onclick="display.value += '5' ">
+                         <input type="button" value="6" onclick="display.value += '6' ">
+                         <input type="button" value="-"  onclick="display.value += '-' " style="color: rgb(214, 127, 46);" >
+                    </div>
+                    <div>
+                         <input type="button" value="1" onclick="display.value += '1' ">
+                         <input type="button" value="2" onclick="display.value += '2' ">
+                         <input type="button" value="3" onclick="display.value += '3' ">
+                         <input type="button" value="+" onclick="display.value += '+' " style="color: rgb(214, 127, 46);" >
+                    </div>
+                    <div>
+                        <input type="button" value="+/-" onclick="document.location='calula.html'">
+                         <input type="button" value="%" onclick="display.value += '%' ">
+                         <input type="button" value="0" onclick="display.value += '0' ">
+                         <input type="button" value="=" onclick="display.value = eval(display.value)" style="background: rgb(218, 88, 12);">
+                    </div>
+                    </div>
+                </form>
+            </div> 
+        </div>
+        <script>
+             const display = document.querySelector('input[name="display"]');
+const sciButtons = document.querySelectorAll('.sci');
+ let memory = 0;
+ 
+
+           function toRadians(deg) {
+    return deg * (Math.PI / 180);
+}
+
+sciButtons.forEach(button => {
+    button.onclick = () => {
+    
+        const val = parseFloat(display.value);
+        let result;
+
+        switch (button.value) {
+            case "sin":
+                result = Math.sin(toRadians(val));
+                break;
+            case "cos":
+                result = Math.cos(toRadians(val));
+                break;
+            case "tan":
+                result = Math.tan(toRadians(val));
+                break;
+            case "sinh":
+                result = Math.sinh(val);
+                break;
+            case "cosh":
+                result = Math.cosh(val);
+                break;
+            case "tanh":
+                result = Math.tanh(val);
+                break;
+            case "ln":
+                result = Math.log(val);
+                break;
+            case "log10":
+                result = Math.log10(val);
+                break;
+            case "x²":
+                result = Math.pow(val, 2);
+                break;
+            case "x³":
+                result = Math.pow(val, 3);
+                break;
+            case "²√x":
+                result = Math.sqrt(val);
+                break;
+            case "∛x":
+                result = Math.cbrt(val);
+                break;
+            case "1/x":
+                result = 1 / val;
+                break;
+            case "10ˣ":
+                result = Math.pow(10, val);
+                break;
+            case "eˣ":
+                result = Math.exp(val);
+                break;
+            case "π":
+                display.value += Math.PI;
+                return;
+            case "e":
+                display.value += Math.E;
+                return;
+            case "EE" :
+                display.value += "e";
+                return;
+            case "x!":
+                let fact = 1;
+                for (let i = 2; i <= val; i++) fact *= i;
+                result = fact;
+                break;
+            case "mc":
+                memory = 0;
+                return;
+            case "m+":
+                memory += val;
+                return;
+            case "m-":
+                memory -= val;
+                return;
+            case "mr":
+                result = memory;
+                break;
+            case "(":
+            case ")":
+                display.value += button.value;
+                return;
+            default:
+                return;
+        }
+
+        if (!isNaN(result)) {
+            display.value = result;
+        } else {
+            display.value = "Error";
+            lastResult = "";
+        }
+    };
+});
+
+</script>
+
+    </body>
+</html>
